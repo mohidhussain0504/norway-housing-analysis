@@ -1,28 +1,37 @@
-# Nordmed Instruments — Norwegian Medical Instrument Market Analysis
+# Norway Housing Market Analysis (2015–2024)
 
-Market sizing, segment breakdown, and 2030 growth projection for the Norwegian medical/dental/surgical instrument market, with a focus on Nordmed Instruments' addressable segment (Dental + Surgical).
+Analysis of Norwegian housing price trends across Oslo, Bergen, Trondheim, and Stavanger, and the relationship between Oslo housing prices and Norges Bank's key policy rate.
 
 ## Summary
 
-- Historical CAGR (2019–2024): **5.78%**
-- 2024 total market: **2,450 MNOK** → 2030 projected: **~3,432 MNOK**
-- 2024 Nordmed-addressable market (Dental + Surgical): **2,070 MNOK** → 2030 projected: **~2,900 MNOK** (+40%)
-- Nordmed does not sell into the Aesthetic segment, so it's excluded from the addressable-market figures.
+**Regional price growth (2015–2024):**
+- Oslo: **+62.9%** — by far the strongest of the four cities
+- Trondheim: **+36.8%**
+- Bergen: **+32.7%**
+- Stavanger: **+24.8%** — the weakest, consistent with the lingering effect of the 2014–2016 oil price downturn on Rogaland's economy (visible as an actual price *decline* in Stavanger in 2016)
+
+**Oslo prices vs. interest rates:**
+The correlation between Oslo's price index and the Norges Bank policy rate is **+0.56** — positive, not negative. Despite the policy rate rising from 0.08% (2021) to 4.50% (2024), Oslo prices continued climbing over the same period (index 152.1 → 162.9), with only a small pullback in 2023 (158.9 → 157.4) before resuming growth in 2024.
+
+This is not evidence that rate hikes *cause* price growth. The more likely explanation is that both series were driven upward over this period by the same broader macroeconomic conditions (a strong post-pandemic economy and inflation), while Oslo's housing supply constraints made prices comparatively insensitive to tighter monetary policy. The 2023 dip is the clearest sign that rate hikes did have *some* dampening effect, just not enough to reverse the underlying trend.
+
+## Data sources
+
+- Housing price index (2015=100): [Statistics Norway (SSB), table 07230](https://www.ssb.no/statbank/table/07230) — "Prisindeks for brukte boliger, etter region, år og boligtype"
+- Norges Bank key policy rate, annual average: [Norges Bank](https://www.norges-bank.no/en/topics/statistics/Key-policy-rate-daily/policy-rate-annual/)
 
 ## Contents
 
 | File | Description |
 |---|---|
-| `Analysis.ipynb` | Full analysis — data, projection, and all charts |
-| `market_data.csv` | Historical + projected data (2019–2030) |
-| `market_projection.png` | Total market size, historical & projected |
-| `segment_breakdown.png` | Dental / Surgical / Aesthetic segment breakdown |
-| `addressable_market.png` | Nordmed's addressable market (Dental + Surgical only) |
+| `Analysis_Norway.ipynb` | Full analysis — data loading, price trends, growth calculations, and the interest rate comparison |
+| `housing_prices_trend.png` | Price trend by city (2015–2024) |
+| `price_growth_by_city.png` | Total price growth by city, bar chart |
+| `oslo_prices_vs_interest.png` | Oslo price index vs. Norges Bank policy rate |
+| `data/` | Raw price index and policy rate data |
 
-## Methodology
+## Methodology & Limitations
 
-Historical market size (2019–2024) is treated as confirmed input data. Segment splits (Dental/Surgical/Aesthetic) are estimated proportionally and should be replaced with verified industry figures if available. The 2025–2030 projection applies the 2019–2024 CAGR forward under a constant-growth, constant-segment-share assumption — it does not model competitive entry, regulation, or demand shocks.
-
-## Business context
-
-[Nordmed Instruments](https://nordmedinstruments.no) is an Oslo-based B2B distributor of CE-certified dental and surgical instruments (org. no. 937 880 936), sourcing directly from an ISO 9001:2015 / ISO 13485:2016 certified manufacturer.
+- The price series is an index (2015=100), not absolute NOK/m² — SSB does not publish free absolute average price/m² by city at this granularity.
+- A single correlation coefficient over 10 annual data points is a weak basis for causal claims; it should be read as descriptive, not explanatory.
+- The interest rate series is the annual average of the key policy rate, not the ordinary mortgage rate households actually pay (which includes a bank margin and lags policy rate changes).
